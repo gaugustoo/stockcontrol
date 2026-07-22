@@ -1,6 +1,8 @@
 from flask import Flask, render_template, request, redirect
 import json
 import os
+import webbrowser
+import threading
 
 app = Flask(__name__)
 
@@ -165,8 +167,36 @@ def editar(codigo):
 
 
 # ==========================
+# ABRIR NO CHROME AUTOMATICAMENTE
+# ==========================
+
+def abrir_no_chrome():
+
+    url = "http://127.0.0.1:5000/"
+
+    caminhos_chrome = [
+        "C:/Program Files/Google/Chrome/Application/chrome.exe %s",
+        "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe %s",
+    ]
+
+    for caminho in caminhos_chrome:
+        if os.path.exists(caminho.split(" %s")[0]):
+            webbrowser.get(caminho).open(url)
+            return
+
+    # Se não achar o Chrome instalado nesses caminhos, abre no navegador padrão
+    webbrowser.open(url)
+
+
+# ==========================
 # INICIAR
 # ==========================
 
 if __name__ == "__main__":
+
+    # WERKZEUG_RUN_MAIN evita abrir 2 abas quando o modo debug reinicia o servidor
+    if os.environ.get("WERKZEUG_RUN_MAIN") != "true":
+        threading.Timer(1, abrir_no_chrome).start()
+
     app.run(debug=True)
+
