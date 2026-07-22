@@ -1,0 +1,586 @@
+/* =====================================
+   STOCKCONTROL ERP - STYLE CSS
+===================================== */
+
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Arial, sans-serif;
+}
+
+
+:root{
+
+    --primary:#2563eb;
+    --secondary:#1e293b;
+    --success:#16a34a;
+    --danger:#dc2626;
+    --warning:#f59e0b;
+
+    --background:#f1f5f9;
+    --card:#ffffff;
+    --text:#334155;
+
+}
+
+
+/* BODY */
+
+body{
+
+    background:var(--background);
+    color:var(--text);
+
+    min-height:100vh;
+
+    transition:.3s;
+
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+
+header{
+
+    height:80px;
+
+    background:var(--secondary);
+
+    color:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 40px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+
+}
+
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+
+.logo img{
+
+    width:55px;
+
+    height:55px;
+
+}
+
+
+.logo h1{
+
+    font-size:26px;
+
+}
+
+
+.header-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+
+.header-right input{
+
+    width:250px;
+
+    padding:12px 15px;
+
+    border-radius:10px;
+
+    border:none;
+
+    outline:none;
+
+}
+
+
+#darkMode{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    border:none;
+
+    cursor:pointer;
+
+    background:#334155;
+
+    color:white;
+
+    font-size:18px;
+
+}
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+
+.dashboard{
+
+    width:95%;
+
+    margin:30px auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+}
+
+
+.card{
+
+    background:var(--card);
+
+    padding:25px;
+
+    border-radius:18px;
+
+    box-shadow:
+
+    0 8px 20px rgba(0,0,0,.08);
+
+
+    animation:aparecer .5s ease;
+
+
+    transition:.3s;
+
+}
+
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+
+.card i{
+
+    font-size:35px;
+
+    color:var(--primary);
+
+    margin-bottom:15px;
+
+}
+
+
+.card h3{
+
+    color:#64748b;
+
+    font-size:16px;
+
+}
+
+
+.card p{
+
+    margin-top:10px;
+
+    font-size:32px;
+
+    font-weight:bold;
+
+    color:var(--primary);
+
+}
+
+
+
+/* =========================
+   FORMULARIO
+========================= */
+
+
+.formulario{
+
+    width:95%;
+
+    margin:30px auto;
+
+    background:var(--card);
+
+    padding:30px;
+
+    border-radius:18px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+
+.formulario h2{
+
+    margin-bottom:25px;
+
+    color:var(--secondary);
+
+}
+
+
+.formulario form{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+
+    gap:15px;
+
+}
+
+
+.formulario input{
+
+    padding:14px;
+
+    border-radius:10px;
+
+    border:1px solid #cbd5e1;
+
+    outline:none;
+
+}
+
+
+.formulario input:focus{
+
+    border-color:var(--primary);
+
+}
+
+
+
+button[type="submit"]{
+
+    background:var(--primary);
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+
+button[type="submit"]:hover{
+
+    background:#1d4ed8;
+
+    transform:scale(1.03);
+
+}
+
+
+
+/* =========================
+   TABELA
+========================= */
+
+
+.tabela{
+
+    width:95%;
+
+    margin:30px auto;
+
+}
+
+
+table{
+
+    width:100%;
+
+    background:white;
+
+    border-collapse:collapse;
+
+    overflow:hidden;
+
+    border-radius:18px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+
+thead{
+
+    background:var(--secondary);
+
+    color:white;
+
+}
+
+
+th{
+
+    padding:18px;
+
+}
+
+
+td{
+
+    padding:15px;
+
+    text-align:center;
+
+    border-bottom:1px solid #e2e8f0;
+
+}
+
+
+tbody tr{
+
+    transition:.3s;
+
+}
+
+
+tbody tr:hover{
+
+    background:#f8fafc;
+
+}
+
+
+
+/* =========================
+   STATUS
+========================= */
+
+
+.status{
+
+    width:12px;
+
+    height:12px;
+
+    border-radius:50%;
+
+    display:inline-block;
+
+    margin-right:8px;
+
+}
+
+
+.disponivel{
+
+    background:#22c55e;
+
+}
+
+
+.baixo{
+
+    background:#ef4444;
+
+}
+
+
+
+/* =========================
+   BOTÕES AÇÕES
+========================= */
+
+
+.editar,
+.excluir{
+
+    text-decoration:none;
+
+    font-size:18px;
+
+    margin:0 8px;
+
+}
+
+
+.editar{
+
+    color:#2563eb;
+
+}
+
+
+.excluir{
+
+    color:#dc2626;
+
+}
+
+
+.editar:hover,
+.excluir:hover{
+
+    transform:scale(1.2);
+
+}
+
+
+
+/* =========================
+   MODO ESCURO
+========================= */
+
+
+.dark{
+
+    --background:#020617;
+
+    --card:#0f172a;
+
+    --text:#e2e8f0;
+
+    --secondary:#020617;
+
+}
+
+
+.dark .card h3{
+
+    color:#94a3b8;
+
+}
+
+
+.dark table{
+
+    background:#0f172a;
+
+    color:white;
+
+}
+
+
+.dark td{
+
+    border-color:#334155;
+
+}
+
+
+.dark tbody tr:hover{
+
+    background:#1e293b;
+
+}
+
+
+
+/* =========================
+   ANIMAÇÃO
+========================= */
+
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+
+@media(max-width:768px){
+
+
+header{
+
+    flex-direction:column;
+
+    height:auto;
+
+    padding:20px;
+
+    gap:20px;
+
+}
+
+
+.header-right input{
+
+    width:180px;
+
+}
+
+
+table{
+
+    font-size:12px;
+
+}
+
+
+.dashboard{
+
+    grid-template-columns:1fr;
+
+}
+
+
+}

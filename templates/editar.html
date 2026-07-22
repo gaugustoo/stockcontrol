@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Editar Produto - StockControl</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo">
+
+        <h1>StockControl</h1>
+
+    </div>
+
+</header>
+
+
+<main>
+
+{% if produto %}
+
+<section class="formulario">
+
+    <h2>Editar Produto</h2>
+
+    <form action="{{ url_for('editar', codigo=produto.codigo) }}" method="POST">
+
+        <input
+            type="text"
+            value="{{ produto.codigo }}"
+            disabled>
+
+        <input
+            type="text"
+            name="nome"
+            value="{{ produto.nome }}"
+            required>
+
+        <input
+            type="text"
+            name="categoria"
+            value="{{ produto.categoria }}"
+            required>
+
+        <input
+            type="number"
+            name="quantidade"
+            value="{{ produto.quantidade }}"
+            required>
+
+        <input
+            type="number"
+            step="0.01"
+            name="preco"
+            value="{{ produto.preco }}"
+            required>
+
+        <button type="submit">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Salvar
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('index') }}" style="display:inline-block; margin-top:20px; color:var(--primary); text-decoration:none;">
+        <i class="fa-solid fa-arrow-left"></i>
+        Voltar
+    </a>
+
+</section>
+
+{% else %}
+
+<section class="formulario">
+
+    <h2>Produto não encontrado</h2>
+
+    <a href="{{ url_for('index') }}" style="display:inline-block; margin-top:20px; color:var(--primary); text-decoration:none;">
+        <i class="fa-solid fa-arrow-left"></i>
+        Voltar
+    </a>
+
+</section>
+
+{% endif %}
+
+</main>
+
+</body>
+
+</html>

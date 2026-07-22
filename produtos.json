@@ -1,0 +1,23 @@
+[
+    {
+        "codigo": "001",
+        "nome": "Mouse Gamer",
+        "categoria": "Periféricos",
+        "quantidade": "15",
+        "preco": "89.9"
+    },
+    {
+        "codigo": "002",
+        "nome": "Teclado Mecãnico",
+        "categoria": "Periféricos",
+        "quantidade": "3",
+        "preco": "249.9"
+    },
+    {
+        "codigo": "003",
+        "nome": "Monitor 24",
+        "categoria": "Monitores",
+        "quantidade": "8",
+        "preco": "899"
+    }
+]
